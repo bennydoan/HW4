@@ -6,19 +6,31 @@ void main() {
 }
 
 public static int solution(int[] a) {
+//    int jump = 0;
+//    int[] visited = new int[a.length]; // this stores the index that has been gone passed.
+//    for(int i = 0 ; i>=0 && i<= a.length -1 ; i = i +a[i])
+//    {
+//        if(visited[i] == i && i !=0)
+//        {
+//            return -1;
+//        }
+//        visited[i] = i;
+//        jump++;
+//    }
+//    return jump;
+//
+//}
+
     int jump = 0;
-    int[] visited = new int[a.length]; // this stores the index that has been gone passed.
-    for(int i = 0 ; i>=0 && i<= a.length -1 ; i = i +a[i])
-    {
-        if(visited[i] == i && i !=0)
-        {
+    boolean[] visited = new boolean[a.length];
+    for (int i = 0; i >= 0 && i <= a.length - 1; i = i + a[i]) {
+        if (visited[i] == true) {
             return -1;
         }
-        visited[i] = i;
+        visited[i] = true; // if been visited mark as true
         jump++;
     }
     return jump;
-
 }
 
 //int jump = 0;
